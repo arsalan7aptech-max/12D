@@ -24,6 +24,8 @@ import axios from "axios"
 import { toast } from "react-toastify"
 import api from "../../api/api"
 import { Eye, EyeOff } from "lucide-react";
+import { useDispatch } from "react-redux"
+import { decrement, increment, reset } from "../../redux/slices/counterSlice"
 
 
 export default function Data() {
@@ -34,11 +36,10 @@ export default function Data() {
         password:""
     })
     const [showPassword,setShowPassword]=useState(false)
-
+    const dispatch=useDispatch()
     const changeshowPassword=()=>{
     showPassword?setShowPassword(false):setShowPassword(true)
     console.log(showPassword);
-    
     }
     const handleRegisterChange=(e)=>{
         setRegisterFormData({
@@ -94,6 +95,9 @@ export default function Data() {
   return (
     <div className="container mx-auto max-w-4xl py-10 space-y-10 px-4">
         <button onClick={getconsole}>getconsole</button>
+        <button onClick={()=>dispatch(increment())}>add</button>
+        <button onClick={()=>dispatch(decrement())}>sub</button>
+        <button onClick={()=>dispatch(reset())}>reset</button>
       {/* Auth Section: Login & Signup */}
       <div className="flex justify-center">
         <Tabs defaultValue="login" className="w-full max-w-md flex flex-col gap-2">
