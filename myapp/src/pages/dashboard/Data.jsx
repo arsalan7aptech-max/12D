@@ -26,6 +26,8 @@ import api from "../../api/api"
 import { Eye, EyeOff } from "lucide-react";
 import { useDispatch } from "react-redux"
 import { decrement, increment, reset } from "../../redux/slices/counterSlice"
+import { registerUser } from "../../redux/slices/userSlice"
+import {useNavigate} from "react-router-dom"
 
 
 export default function Data() {
@@ -37,6 +39,7 @@ export default function Data() {
     })
     const [showPassword,setShowPassword]=useState(false)
     const dispatch=useDispatch()
+    const navigate=useNavigate()
     const changeshowPassword=()=>{
     showPassword?setShowPassword(false):setShowPassword(true)
     console.log(showPassword);
@@ -63,7 +66,7 @@ export default function Data() {
         
     }
     
-    const registerSubmit=(e)=>{
+    const registerSubmit=async (e)=>{
       e.preventDefault()
       const nameRegex=/^[A-Za-z]+(?: [A-Za-z]+)*$/
     const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -74,18 +77,29 @@ export default function Data() {
       if(!nameRegex.test(registerFormData.fullname.trim())){
        return toast.error("name should only have alphabets")
       }
-      api.post("/user/register",registerFormData)
-      .then((res)=>{
-        toast.success("register succesfullly",res)
-        getData()
-        setRegisterFormData({
-        fullname:"",
-        email:"",
-        password:""
-        })
+      try {
+        const registerData=await dispatch(registerUser(registerFormData))
+        if(registerUser.fulfilled.match(registerData)){
+          toast.success("register successfull")
+          navigate("/Dashboard")
+        }else{
+          toast.error("something went wrong")
+        }
+      } catch (error) {
+         toast.error(error)
+      }
+      // api.post("/user/register",registerFormData)
+      // .then((res)=>{
+      //   toast.success("register succesfullly",res)
+      //   getData()
+      //   setRegisterFormData({
+      //   fullname:"",
+      //   email:"",
+      //   password:""
+      //   })
 
-      })
-      .catch((error)=>toast.error(error))
+      // })
+      // .catch((error)=>toast.error(error))
 
       
 
