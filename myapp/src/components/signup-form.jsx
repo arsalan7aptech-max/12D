@@ -14,18 +14,22 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { useState } from "react"
+import { Link, useNavigate } from "react-router-dom"
 import { toast } from "react-toastify"
+import { useDispatch } from "react-redux"
+import { registerUser } from "../redux/slices/userSlice"
 
 export function SignupForm({
   ...props
 }) {
   const [formData, setFormData] = useState({
-    fullName:"",
+    fullname:"",
     email:"",
     password:"",
     confirmPassword:""
   })
-
+const dispatch=useDispatch()
+const navigate=useNavigate()
   const handleChange =(e)=>{
     setFormData({
       ...formData,
@@ -33,16 +37,27 @@ export function SignupForm({
     })
   }
 
-  const handleSubmit=(e)=>{
+  const handleSubmit=async(e)=>{
     e.preventDefault()
-    toast.success("Form submitted")
-    console.log("Form submitted", formData)
-    setFormData({
+    try {
+    const res=await dispatch(registerUser(formData))
+    if(registerUser.fulfilled.match(res)){
+          toast.success("Form submitted")
+ setFormData({
       fullName:"",
       email:"",
       password:"",
       confirmPassword:""
     })
+    navigate('/login')
+    
+    }else{
+      toast.error("something went wrong")
+    }
+     } catch (error) {
+      toast.error(error)
+    }
+   
   }
   return (
     <Card {...props}>
@@ -57,7 +72,7 @@ export function SignupForm({
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="name">Full Name</FieldLabel>
-              <Input id="name" type="text" placeholder="John Doe" required name="fullName" value={formData.fullName} onChange={handleChange}/>
+              <Input id="name" type="text" placeholder="John Doe" required name="fullname" value={formData.fullName} onChange={handleChange}/>
             </Field>
             <Field>
               <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -93,7 +108,7 @@ export function SignupForm({
                   Sign up with Google
                 </Button>
                 <FieldDescription className="px-6 text-center">
-                  Already have an account? <a href="#">Sign in</a>
+                  Already have an account? <Link to={"/login"}>Sign in</Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>

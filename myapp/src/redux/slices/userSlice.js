@@ -18,6 +18,18 @@ export const registerUser=createAsyncThunk(
         }
     }
 )
+//login
+export const loginUser=createAsyncThunk(
+    'auth/loginuser',
+    async (userData,{rejectWithValue})=>{
+        try {
+            const res=await api.post("/user/login",userData)
+            return res.data
+        } catch (error) {
+            return rejectWithValue(error)
+        }
+    }
+)
 
 
 export const userSlice=createSlice({
@@ -27,7 +39,9 @@ export const userSlice=createSlice({
     logout:state=>{
         state.loading=false,
         state.error=null,
-        state.userData=""
+        state.userData="",
+        isLoggedin=false,
+        isAdmin=false
     }
  },
  extraReducers:(builder)=>{
@@ -42,6 +56,20 @@ export const userSlice=createSlice({
         state.userData=actions.payload
     })
     .addCase(registerUser.rejected,(state,actions)=>{
+        state.loading=false;
+        state.error=actions.payload
+    })
+    .addCase(loginUser.pending,(state)=>{
+        state.loading=true,
+        state.error=null
+    })
+    .addCase(loginUser.fulfilled,(state,actions)=>{
+        state.loading=false;
+        state.error=null,
+        state.userData=actions.payload,
+        state.isLoggedin=true
+    })
+    .addCase(loginUser.rejected,(state,actions)=>{
         state.loading=false;
         state.error=actions.payload
     })

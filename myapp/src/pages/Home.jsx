@@ -10,6 +10,12 @@ const Home = () => {
     <Link to={"/dashboard"}>
     <Button>dashboard</Button>
     </Link>
+    <Link to={"/login"}>
+    <Button>Login</Button>
+    </Link>
+    <Link to={"/signup"}>
+    <Button>Signup</Button>
+    </Link>
     </>
   )
 }

@@ -8,6 +8,7 @@ import Counter from './pages/dashboard/Counter';
 import Signup from './pages/Signup';
 import UserData from './pages/dashboard/UserData';
 import Data from './pages/dashboard/Data';
+import Login from './pages/Login';
 const App = () => {
   return (
     <>
@@ -15,6 +16,7 @@ const App = () => {
       <Routes>
         <Route path='/' element={<Home/>}/>
         <Route path='/signup' element={<Signup/>}/>
+        <Route path='/login' element={<Login/>}/>
 
         <Route path='/Dashboard' element={<DashboardLayout/>}>
         <Route index element={<Dashboard/>}/>
