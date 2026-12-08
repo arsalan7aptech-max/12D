@@ -15,9 +15,11 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useState } from "react"
 import { toast } from "react-toastify"
+import { useDispatch } from "react-redux"
+import { loginUser } from "../redux/slices/userSlice"
 
 export function LoginForm({
   className,
@@ -27,6 +29,8 @@ export function LoginForm({
       email:"",
       password:"",
     })
+    const dispatch=useDispatch()
+    const navigate=useNavigate()
 
     const handleChange =(e)=>{
     setFormData({
@@ -34,14 +38,24 @@ export function LoginForm({
       [e.target.name]:e.target.value
     })
   }
-  const handleSubmit=(e)=>{
+  const handleSubmit=async(e)=>{
       e.preventDefault()
-      toast.success("Form submitted")
-      console.log("Form submitted", formData)
-      setFormData({
-        email:"",
-        password:""
-      })
+      try {
+        const res=await dispatch(loginUser(formData))
+        if(loginUser.fulfilled.match(res)){
+          toast.success("login successfull")
+          setFormData({
+         email:"",
+         password:""
+       })
+       navigate("/Dashboard")
+
+        }else{
+      toast.error("something went wrong")
+    }
+      } catch (error) {
+         toast.error(error)
+      }
     }
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
