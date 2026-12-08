@@ -4,7 +4,9 @@ import api from "../../api/api";
 const  initialState={
         userData:"",
         loading:false,
-        error:""
+        error:"",
+         isLoggedin:false,
+        isAdmin:false
     }
 //register
 export const registerUser=createAsyncThunk(

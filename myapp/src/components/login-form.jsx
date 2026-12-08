@@ -18,8 +18,10 @@ import { Input } from "@/components/ui/input"
 import { Link, useNavigate } from "react-router-dom"
 import { useState } from "react"
 import { toast } from "react-toastify"
-import { useDispatch } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import { loginUser } from "../redux/slices/userSlice"
+import { LoaderIcon } from "@animateicons/react/lucide";
+
 
 export function LoginForm({
   className,
@@ -29,6 +31,7 @@ export function LoginForm({
       email:"",
       password:"",
     })
+    const loading=useSelector(state=>state.user.loading)
     const dispatch=useDispatch()
     const navigate=useNavigate()
 
@@ -96,7 +99,12 @@ export function LoginForm({
                   onChange={handleChange}/>
               </Field>
               <Field>
-                <Button type="submit">Login</Button>
+                {loading? <Button disabled><LoaderIcon
+  size={64}
+  duration={10}
+  color="#ffffff"
+/> Login</Button>: <Button type="submit">Login</Button>}
+               
                 <Button variant="outline" type="button">
                   Login with Google
                 </Button>
