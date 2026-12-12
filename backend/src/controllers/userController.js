@@ -15,7 +15,8 @@ if(checkUser){
   }else{
     return res.status(400).json({msg:"Email or password incorrect"})
   }
-}else{
+}
+else{
   return res.status(400).json({msg:"Email or password incorrect"})
 }
   } catch (error) {

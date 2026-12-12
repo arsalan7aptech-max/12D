@@ -40,7 +40,7 @@ const navigate=useNavigate()
   const handleSubmit=async(e)=>{
     e.preventDefault()
     try {
-    const res=await dispatch(registerUser(formData))
+    const res= await dispatch(registerUser(formData))
     if(registerUser.fulfilled.match(res)){
           toast.success("Form submitted")
  setFormData({

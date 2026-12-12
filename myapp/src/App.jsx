@@ -11,7 +11,7 @@ import Data from './pages/dashboard/Data';
 import Login from './pages/Login';
 import { useSelector } from 'react-redux';
 const App = () => {
-  const isloggedin=useSelector(state=>state.user.isLoggedin)
+  const isloggedin = useSelector(state=>state.user.isLoggedin)
   return (
     <>
     <TooltipProvider>

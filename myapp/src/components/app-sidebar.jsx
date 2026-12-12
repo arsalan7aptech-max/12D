@@ -14,6 +14,10 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { LayoutDashboardIcon, ListIcon, ChartBarIcon, FolderIcon, UsersIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, DatabaseIcon, FileChartColumnIcon, FileIcon, CommandIcon } from "lucide-react"
+import { useSelector } from "react-redux"
+import { useState } from "react"
+
+
 
 const data = {
   user: {
@@ -176,6 +180,14 @@ const data = {
 export function AppSidebar({
   ...props
 }) {
+  const userData=useSelector(state=>state.user.userData)
+  const [mydata,setMyData]=useState({
+    email:userData.checkUser.email,
+    name:userData.checkUser.fullname,
+    avatar: "/avatars/shadcn.jpg"
+  })
+  console.log(mydata);
+  
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
@@ -197,7 +209,7 @@ export function AppSidebar({
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        <NavUser user={mydata} />
       </SidebarFooter>
     </Sidebar>
   )

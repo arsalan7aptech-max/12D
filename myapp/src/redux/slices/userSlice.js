@@ -42,8 +42,8 @@ export const userSlice=createSlice({
         state.loading=false,
         state.error=null,
         state.userData="",
-        isLoggedin=false,
-        isAdmin=false
+        state.isLoggedin=false,
+        state.isAdmin=false
     }
  },
  extraReducers:(builder)=>{

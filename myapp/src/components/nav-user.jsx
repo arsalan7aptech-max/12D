@@ -19,11 +19,15 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { EllipsisVerticalIcon, CircleUserRoundIcon, CreditCardIcon, BellIcon, LogOutIcon } from "lucide-react"
+import { useDispatch } from "react-redux"
+import { logout } from "../redux/slices/userSlice"
 
 export function NavUser({
   user
 }) {
+  const dispatch=useDispatch()
   const { isMobile } = useSidebar()
+ 
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -86,7 +90,7 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={()=>dispatch(logout())}>
               <LogOutIcon
               />
               Log out
